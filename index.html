@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BBVA Registro</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiB2aWV3Qm94PSIwIDAgMTkyIDE5MiI+PHJlY3Qgd2lkdGg9IjE5MiIgaGVpZ2h0PSIxOTIiIGZpbGw9IiMwMDQ0ODEiLz48dGV4dCB4PSI1MCUiIHk9IjU1JSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjUwIiBmaWxsPSJ3aGl0ZSI+QkJWQTwvdGV4dD48L3N2Zz4=">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiB2aWV3Qm94PSIwIDAgMTkyIDE5MiI+PHJlY3Qgd2lkdGg9IjE5MiIgaGVpZ2h0PSIxOTIiIGZpbGw9IiMwMDQ0ODEiLz48dGV4dCB4PSI1MCUiIHk9IjU1JSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjUwIiBmaWxsPSJ3aGl0ZSI+QkJWQTwvdGV4dD48L3N2Zz4=">
+
+    <style>
+        body { 
+            background-color: #004481; 
+            color: white; 
+            font-family: sans-serif;
+            margin: 0; 
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            cursor: pointer; /* Indica que se puede hacer clic */
+            overflow: hidden;
+        }
+
+        .logo-container {
+            margin-bottom: 30px;
+            animation: fadeIn 1s ease-in;
+        }
+        
+        .logo-text { font-size: 40px; font-weight: bold; letter-spacing: 2px; }
+
+        .loading-bar-container {
+            width: 200px;
+            height: 4px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 2px;
+            margin: 20px auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .loading-bar {
+            width: 0%;
+            height: 100%;
+            background: #2DCCCD; /* Aqua BBVA */
+            /* La animación dura 5 segundos, dando tiempo a instalar */
+            animation: load 5s linear forwards; 
+        }
+
+        @keyframes load { 0% { width: 0%; } 100% { width: 100%; } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .hint {
+            position: absolute;
+            bottom: 40px;
+            font-size: 14px;
+            opacity: 0.7;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0% { opacity: 0.4; } 50% { opacity: 1; } 100% { opacity: 0.4; } }
+
+        /* Botón invisible que cubre todo para facilitar el click */
+        #click-area {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+    <a id="click-area" href="#"></a>
+
+    <div class="logo-container">
+        <div class="logo-text">BBVA</div>
+    </div>
+
+    <div class="loading-bar-container">
+        <div class="loading-bar"></div>
+    </div>
+
+    <div class="hint">Toca la pantalla para iniciar ahora</div>
+
+    <script>
+        // --- TU URL AQUI ---
+        const scriptUrl = "https://script.google.com/a/macros/bbva.com/s/AKfycby5r7wYFEJsZPVvxt7257A8vEs4VIE3ICENIdL3woLwe4wUEwChEjxkxkeycYLev8rsTQ/exec"; 
+        
+        // Asignar al link invisible
+        document.getElementById('click-area').href = scriptUrl;
+
+        // Temporizador de seguridad (5 segundos)
+        // Da tiempo para ir al menú > Agregar a inicio
+        setTimeout(() => {
+            window.location.replace(scriptUrl);
+        }, 5000); 
+
+    </script>
+</body>
+</html>
